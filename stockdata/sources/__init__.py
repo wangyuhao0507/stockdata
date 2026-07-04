@@ -62,6 +62,7 @@ from stockdata.sources import (  # noqa: E402  # isort:skip
     mootdx_source,
     eastmoney_source,
     iwencai_source,
+    mx_source,
 )
 
 # 后续数据源在实现后取消注释对应行
