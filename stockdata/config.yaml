@@ -1,0 +1,136 @@
+# stockdata 全局配置
+
+# === 路由优先级（越靠前越优先） ===
+# 生产环境：mock 放末尾作为兜底（或注释掉）
+quote_priority:
+  - mootdx
+  - tencent
+  - eastmoney
+  - mock
+
+kline_priority:
+  - mootdx
+  - eastmoney
+  - tencent
+  - mock
+
+fund_flow_priority:
+  - eastmoney
+  - mock
+
+board_betting_priority:
+  - eastmoney
+
+research_report_priority:
+  - eastmoney
+  - iwencai
+
+news_priority:
+  - eastmoney
+  - mx
+
+stock_screener_priority:
+  - iwencai
+  - eastmoney
+
+dragon_tiger_priority:
+  - eastmoney
+
+north_flow_priority:
+  - eastmoney
+
+sector_spot_priority:
+  - eastmoney
+
+fund_flow_rank_priority:
+  - eastmoney
+
+index_quote_priority:
+  - tencent
+  - eastmoney
+
+index_kline_priority:
+  - eastmoney
+
+# === 配额管理 ===
+# 全局缺省值（各源未配置时用）
+quota_defaults:
+  daily_limit: 10000
+  min_interval: 0.05
+  max_consecutive_failures: 5     # 连续失败 N 次后自动停用该源
+  failure_cooldown: 300           # 停用冷却时间（秒），5分钟
+  rate_limit_cooldown: 60         # 触发限流后冷却时间（秒）
+
+quotas:
+  mock:
+    quote:
+      daily_limit: 50000
+      min_interval: 0
+      max_consecutive_failures: 100
+      failure_cooldown: 10
+  eastmoney:
+    quote:
+      daily_limit: 8000
+      min_interval: 0.3
+      cooldown: 60
+    fund_flow:
+      daily_limit: 5000
+      min_interval: 0.5
+      cooldown: 60
+    research_report:
+      daily_limit: 3000
+      min_interval: 0.5
+      cooldown: 60
+    board_betting:
+      daily_limit: 2000
+      min_interval: 0.5
+      cooldown: 60
+  iwencai:
+    daily_limit: 3000
+    min_interval: 1.0
+    cooldown: 30
+  mx:
+    daily_limit: 1000
+    min_interval: 2.0
+    cooldown: 60
+  mootdx:
+    daily_limit: 50000
+    min_interval: 0.1
+    cooldown: 10
+  tencent:
+    daily_limit: 50000
+    min_interval: 0.1
+    cooldown: 10
+  sina:
+    daily_limit: 30000
+    min_interval: 0.2
+    cooldown: 10
+  baidu:
+    daily_limit: 20000
+    min_interval: 0.3
+    cooldown: 10
+
+# === 缓存 TTL（秒） ===
+cache_ttl:
+  quote: 5
+  kline: 300
+  fund_flow: 60
+  research_report: 3600
+  news: 1800
+  dragon_tiger: 3600
+  north_flow: 1800
+  sector_spot: 60
+  fund_flow_rank: 60
+  index_quote: 5
+  index_kline: 300
+
+# === 日志级别 ===
+log_level: INFO
+
+# === iwencai API Key ===
+# 通过环境变量 IWENCAI_API_KEY 设置，不要在配置文件中填写
+iwencai_api_key: ""
+
+# === 妙想 MX API Keys ===
+# 通过环境变量 MX_APIKEY / MX_APIKEY2 / MX_APIKEY3 设置
+mx_api_keys: []

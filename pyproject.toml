@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stockdata"
+version = "0.2.0"
+description = "统一数据源聚合层 — A股行情/K线/资金流/龙虎榜/北向/板块/选股"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.28",
+    "pandas>=1.5",
+    "pyyaml>=6.0",
+    "cachetools>=5.0",
+    "mootdx>=0.10",
+]
+
+[tool.setuptools.packages.find]
+include = ["stockdata*"]
+
+[tool.setuptools.package_data]
+stockdata = ["config.yaml"]
