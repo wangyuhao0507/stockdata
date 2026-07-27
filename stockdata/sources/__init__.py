@@ -57,12 +57,15 @@ def list_active_sources() -> list[str]:
 # 延迟导入，避免循环依赖
 
 from stockdata.sources import (  # noqa: E402  # isort:skip
-    mock_source,
     tencent_source,
     mootdx_source,
     eastmoney_source,
     iwencai_source,
     mx_source,
+    cls_source,
+    wallstreetcn_source,
+    iwencai_search_source,
+    baidu_source,
 )
 
 # 后续数据源在实现后取消注释对应行

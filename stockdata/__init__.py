@@ -26,6 +26,8 @@ from stockdata.router import (
     get_fund_flow,
     get_research_report,
     get_news,
+    get_global_news,
+    get_telegraph,
     get_board_betting,
     get_block_info,
     stock_screener,
@@ -54,6 +56,7 @@ from stockdata.types import (
 )
 from stockdata.cache import clear_all, invalidate
 from stockdata.quota import quota_manager
+from stockdata.diag import run_health_check, print_health_report
 
 # 设置默认 Logger
 logger = logging.getLogger("stockdata")
@@ -65,6 +68,8 @@ __all__ = [
     "get_fund_flow",
     "get_research_report",
     "get_news",
+    "get_global_news",
+    "get_telegraph",
     "get_board_betting",
     "get_block_info",
     "stock_screener",
@@ -74,6 +79,9 @@ __all__ = [
     "get_fund_flow_rank",
     "get_index_quote",
     "get_index_kline",
+    # 诊断
+    "run_health_check",
+    "print_health_report",
     # 异常
     "AllSourcesExhausted",
     # 数据类型
