@@ -3,20 +3,17 @@
 # === 路由优先级（越靠前越优先） ===
 # 生产环境：mock 放末尾作为兜底（或注释掉）
 quote_priority:
-  - mootdx
   - tencent
+  - mootdx
   - eastmoney
-  - mock
 
 kline_priority:
-  - mootdx
-  - eastmoney
   - tencent
-  - mock
+  - eastmoney
+  - mootdx
 
 fund_flow_priority:
   - eastmoney
-  - mock
 
 board_betting_priority:
   - eastmoney
@@ -26,8 +23,20 @@ research_report_priority:
   - iwencai
 
 news_priority:
-  - mx
   - eastmoney
+  - mx
+  - cls
+  - iwencai_search
+  - wallstreetcn
+
+global_news_priority:
+  - eastmoney
+  - wallstreetcn
+  - iwencai_search
+
+telegraph_priority:
+  - cls
+  - wallstreetcn
 
 stock_screener_priority:
   - iwencai
@@ -95,12 +104,24 @@ quotas:
     cooldown: 60
   mootdx:
     daily_limit: 50000
-    min_interval: 0.1
-    cooldown: 10
+    min_interval: 0.05
+    max_consecutive_failures: 20
+    failure_cooldown: 30
   tencent:
     daily_limit: 50000
-    min_interval: 0.1
-    cooldown: 10
+    min_interval: 0.05
+    max_consecutive_failures: 20
+    failure_cooldown: 30
+    index_quote:
+      daily_limit: 50000
+      min_interval: 0.05
+      max_consecutive_failures: 20
+      failure_cooldown: 30
+    kline:
+      daily_limit: 50000
+      min_interval: 0.05
+      max_consecutive_failures: 20
+      failure_cooldown: 30
   sina:
     daily_limit: 30000
     min_interval: 0.2
